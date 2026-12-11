@@ -159,6 +159,36 @@
     .proj-grid{grid-template-columns:repeat(2,1fr)}
   }
 
+
+  /* ---------- Auth / barangay ---------- */
+  .top .wrap{justify-content:space-between}
+  .auth-btn{flex:0 0 auto;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:9px 15px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;min-height:40px}
+  .auth-btn:hover{background:rgba(255,255,255,.25)}
+  .auth-chip{display:flex;align-items:center;gap:8px;flex:0 0 auto;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:5px 13px 5px 5px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;min-height:40px}
+  .auth-chip .avatar{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  .user-greet{display:none;margin:0 0 10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:11px 14px;font-size:14.5px}
+  .user-greet b{font-size:15px}
+  .user-greet button{margin-left:8px;background:#fff;color:var(--blue);border:none;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  .auth-modal{position:fixed;inset:0;background:rgba(10,25,40,.6);display:none;align-items:flex-end;justify-content:center;z-index:1000;padding:0 0 calc(16px + env(safe-area-inset-bottom,0px))}
+  .auth-modal.open{display:flex}
+  .auth-sheet{background:#fff;color:var(--ink);border-radius:18px 18px 14px 14px;padding:20px;max-width:430px;width:calc(100% - 24px);max-height:calc(88vh - env(safe-area-inset-top,0px));overflow:auto}
+  .auth-sheet h3{margin:0 0 4px;font-size:19px}
+  .auth-sheet .sub{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+  .auth-tabs{display:flex;gap:8px;margin-bottom:14px}
+  .auth-tabs button{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;color:var(--muted)}
+  .auth-tabs button.active{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+  .auth-sheet label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+  .auth-sheet input,.auth-sheet select{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+  .auth-sheet input:focus,.auth-sheet select:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .auth-sheet .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .auth-sheet .err{display:none;background:var(--red-light);color:var(--red);border-radius:8px;padding:9px 12px;font-size:13.5px;margin-top:12px}
+  .auth-submit{width:100%;padding:13px;border:none;border-radius:12px;background:var(--blue);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:16px;min-height:48px}
+  .auth-submit:active{transform:scale(.98)}
+  .auth-alt{width:100%;background:none;border:none;color:var(--blue);font-size:13.5px;font-weight:700;cursor:pointer;margin-top:10px;padding:8px}
+  .auth-note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+  .chip.near{display:none}
+  .chip.near.show{display:inline-block}
+
   /* ---------- Install app ---------- */
   .install-btn{display:inline-flex;align-items:center;gap:9px;margin-top:22px;background:#fff;color:var(--blue);border:none;border-radius:99px;padding:13px 20px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);min-height:48px}
   .install-btn svg{width:19px;height:19px}
@@ -184,6 +214,8 @@
       <h1>Ormoc City Tax Tracker</h1>
       <p>Public money, in plain sight &middot; Ormoc City, Leyte</p>
     </div>
+    <button class="auth-btn" id="auth-open-btn" type="button">Sign in</button>
+    <button class="auth-chip" id="auth-chip" type="button" style="display:none"><span class="avatar" id="auth-avatar">?</span><span id="auth-chip-label"></span></button>
   </div>
 </header>
 
@@ -199,12 +231,14 @@
     <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L14.5 12l-2.5-2.5 2.7-3.2z"/></svg>Mga Proyekto</a>
     <a href="#taxes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>Buhis</a>
     <a href="#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Susiha</a>
+    <a href="#" id="sidebar-profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>My Profile</a>
     <p class="side-note">Independent citizen dashboard. Not an official city government website. All figures come from the public sources listed on this page.</p>
   </aside>
 
   <div class="content">
     <section class="hero" id="home">
       <div class="wrap">
+        <div class="user-greet" id="user-greet"><span id="user-greet-text"></span><button type="button" id="greet-near-btn">Projects near me</button></div>
         <p class="bisaya">Asa padulong ang imong buhis?</p>
         <h2>Where does Ormoc&rsquo;s money go?</h2>
         <p class="lead">A citizen dashboard that follows the City of Ormoc&rsquo;s public funds &mdash; what the city collects, what it budgets, and which projects the money is building. Every figure below names its source and year.</p>
@@ -308,11 +342,12 @@
           <button class="chip" data-filter="ongoing">Ongoing</button>
           <button class="chip" data-filter="done">Done</button>
           <button class="chip" data-filter="planned">Planned</button>
+          <button class="chip near" id="near-chip" data-filter="near">Near my barangay</button>
         </div>
         <input class="search" id="proj-search" type="search" placeholder="Search projects or barangays&hellip; e.g. Juaton, flood, bridge" aria-label="Search projects">
         <div class="proj-grid" id="proj-grid">
 
-          <article class="proj" data-status="done" data-name="juaton flood control brgy juaton">
+          <article class="proj" data-status="done" data-name="juaton flood control brgy juaton" data-brgy="Juaton">
             <div class="proj-top"><div><h3>Juaton Flood Control</h3><p class="brgy">Brgy. Juaton</p></div><span class="status done">Done</span></div>
             <p class="cost">&#8369;48.9M <small>total cost</small></p>
             <div class="progress"><i style="width:100%"></i></div>
@@ -320,7 +355,7 @@
             <p class="detail"><b>Funder:</b> GAA 2025 &middot; <b>Source:</b> Leyte Samar Daily News</p>
           </article>
 
-          <article class="proj" data-status="ongoing" data-name="pagsanga-an river flood control rehab pagsangaan">
+          <article class="proj" data-status="ongoing" data-name="pagsanga-an river flood control rehab pagsangaan" data-brgy="">
             <div class="proj-top"><div><h3>Pagsanga-an River Flood Control Rehab</h3><p class="brgy">Pagsanga-an River</p></div><span class="status ongoing">Ongoing</span></div>
             <p class="cost">&#8369;274.3M <small>total cost</small></p>
             <div class="progress ongoing"><i style="width:64.6%"></i></div>
@@ -328,7 +363,7 @@
             <p class="detail"><b>Funder:</b> DPWH &middot; <b>Source:</b> DPWH via ProyektoPH</p>
           </article>
 
-          <article class="proj" data-status="ongoing" data-name="naungan bridge ormoc san juan lao naungan road">
+          <article class="proj" data-status="ongoing" data-name="naungan bridge ormoc san juan lao naungan road" data-brgy="Naungan">
             <div class="proj-top"><div><h3>Naungan Bridge</h3><p class="brgy">Ormoc&ndash;San Juan&ndash;Lao&ndash;Naungan Road</p></div><span class="status ongoing">Ongoing</span></div>
             <p class="cost">&#8369;209.1M <small>total cost</small></p>
             <div class="progress ongoing"><i style="width:81.5%"></i></div>
@@ -336,7 +371,7 @@
             <p class="detail"><b>Funder:</b> DPWH &middot; <b>Source:</b> DPWH via ProyektoPH</p>
           </article>
 
-          <article class="proj" data-status="done" data-name="jaro rubas ormoc road missing links">
+          <article class="proj" data-status="done" data-name="jaro rubas ormoc road missing links" data-brgy="">
             <div class="proj-top"><div><h3>Jaro&ndash;Rubas&ndash;Ormoc Road &mdash; Missing Links (Ormoc side)</h3><p class="brgy">Ormoc City section</p></div><span class="status done">Done</span></div>
             <p class="cost">&#8369;144.6M <small>total cost</small></p>
             <div class="progress"><i style="width:100%"></i></div>
@@ -344,7 +379,7 @@
             <p class="detail"><b>Funder:</b> DPWH &middot; <b>Source:</b> DPWH via ProyektoPH</p>
           </article>
 
-          <article class="proj" data-status="ongoing" data-name="danhug flood control brgy danhug">
+          <article class="proj" data-status="ongoing" data-name="danhug flood control brgy danhug" data-brgy="Danhug">
             <div class="proj-top"><div><h3>Danhug Flood Control</h3><p class="brgy">Brgy. Danhug</p></div><span class="status ongoing">Ongoing</span></div>
             <p class="cost">&#8369;129.3M <small>total cost</small></p>
             <div class="progress ongoing"><i style="width:88.3%"></i></div>
@@ -352,7 +387,7 @@
             <p class="detail"><b>Funder:</b> DPWH &middot; <b>Source:</b> DPWH via ProyektoPH</p>
           </article>
 
-          <article class="proj" data-status="ongoing" data-name="libertad flood control brgy libertad">
+          <article class="proj" data-status="ongoing" data-name="libertad flood control brgy libertad" data-brgy="Libertad">
             <div class="proj-top"><div><h3>Libertad Flood Control</h3><p class="brgy">Brgy. Libertad</p></div><span class="status ongoing">Ongoing</span></div>
             <p class="cost">&#8369;129.0M <small>total cost</small></p>
             <div class="progress ongoing"><i style="width:94.6%"></i></div>
@@ -360,7 +395,7 @@
             <p class="detail"><b>Funder:</b> DPWH &middot; <b>Source:</b> DPWH via ProyektoPH</p>
           </article>
 
-          <article class="proj" data-status="ongoing" data-name="linao flood control brgy linao">
+          <article class="proj" data-status="ongoing" data-name="linao flood control brgy linao" data-brgy="Linao">
             <div class="proj-top"><div><h3>Linao Flood Control</h3><p class="brgy">Brgy. Linao</p></div><span class="status ongoing">Ongoing</span></div>
             <p class="cost">&#8369;48.15M <small>total cost</small></p>
             <div class="progress ongoing"><i style="width:70%"></i></div>
@@ -368,7 +403,7 @@
             <p class="detail"><b>Funder:</b> DPWH &middot; <b>Source:</b> DPWH. Progress figure not published &mdash; bar shown is illustrative only.</p>
           </article>
 
-          <article class="proj" data-status="planned" data-name="valencia flood control upstream brgy valencia">
+          <article class="proj" data-status="planned" data-name="valencia flood control upstream brgy valencia" data-brgy="Valencia">
             <div class="proj-top"><div><h3>Valencia Flood Control (Upstream)</h3><p class="brgy">Brgy. Valencia</p></div><span class="status planned">Planned / Bidding</span></div>
             <p class="cost">&#8369;96.5M <small>total cost</small></p>
             <div class="progress planned"><i style="width:4%"></i></div>
@@ -376,7 +411,7 @@
             <p class="detail"><b>Funder:</b> National &middot; <b>Source:</b> PhilGEPS, Nov 2026</p>
           </article>
 
-          <article class="proj" data-status="planned" data-name="hibunawon water supply phase 1 phase 2 brgy hibunawon">
+          <article class="proj" data-status="planned" data-name="hibunawon water supply phase 1 phase 2 brgy hibunawon" data-brgy="Hibunawon">
             <div class="proj-top"><div><h3>Hibunawon Water Supply &mdash; Phase 1 + Phase 2</h3><p class="brgy">Brgy. Hibunawon</p></div><span class="status planned">Planned 2026</span></div>
             <p class="cost">&#8369;200M <small>Phase 1 &#8369;36M + Phase 2 &#8369;164M</small></p>
             <div class="progress planned"><i style="width:4%"></i></div>
@@ -384,7 +419,7 @@
             <p class="detail"><b>Funder:</b> DBM Local Government Support Fund &middot; <b>Source:</b> DBM LGSF</p>
           </article>
 
-          <article class="proj" data-status="ongoing" data-name="ormoc city hospital our lady of mercy brgy sumangga">
+          <article class="proj" data-status="ongoing" data-name="ormoc city hospital our lady of mercy brgy sumangga" data-brgy="Sumangga">
             <div class="proj-top"><div><h3>Ormoc City Hospital (Our Lady of Mercy)</h3><p class="brgy">Brgy. Sumangga</p></div><span class="status ongoing">Ongoing</span></div>
             <p class="cost">Level 1 &middot; 25-bed <small>hospital</small></p>
             <div class="progress ongoing"><i style="width:25%"></i></div>
@@ -462,6 +497,62 @@
 </div>
 
 
+
+<div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="auth-sheet">
+    <h3 id="auth-title">Sign in to Ormoc Tax Tracker</h3>
+    <p class="sub">Signing in is optional — you can browse everything without an account. Signing in personalizes the tracker with your barangay.</p>
+    <div class="auth-tabs">
+      <button type="button" id="tab-signin" class="active">Sign in</button>
+      <button type="button" id="tab-signup">Create account</button>
+    </div>
+    <form id="auth-form" novalidate>
+      <div id="field-name" style="display:none">
+        <label for="auth-name">Full name</label>
+        <input id="auth-name" type="text" autocomplete="name" placeholder="e.g. Juan Dela Cruz">
+      </div>
+      <label for="auth-email">Email</label>
+      <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="auth-pass">Password</label>
+      <input id="auth-pass" type="password" autocomplete="current-password" placeholder="At least 6 characters" required>
+      <div id="field-brgy" style="display:none">
+        <label for="auth-brgy">Barangay — asa ka nagpuyo?</label>
+        <input id="auth-brgy" type="text" list="brgy-list" placeholder="Type to search your barangay…" autocomplete="off">
+        <datalist id="brgy-list"></datalist>
+        <p class="hint">Pick from all 85 barangays of Ormoc City (PSA list). Start typing to search.</p>
+        <label for="auth-purok">Purok / Street <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <input id="auth-purok" type="text" placeholder="e.g. Purok 3, Rizal St.">
+      </div>
+      <div class="err" id="auth-err"></div>
+      <button class="auth-submit" type="submit" id="auth-submit">Sign in</button>
+    </form>
+    <button class="auth-alt" type="button" id="auth-forgot">Forgot password?</button>
+    <button class="auth-alt" type="button" id="auth-close">Continue without signing in</button>
+    <p class="auth-note">Your account lives only on this device/browser — no server, no sync. Your barangay is used only to show projects near you. Forgot password? Your account can be deleted and recreated — there is no email reset on this device-only app.</p>
+  </div>
+</div>
+
+<div class="auth-modal" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+  <div class="auth-sheet">
+    <h3 id="profile-title">My Profile</h3>
+    <p class="sub">Change your details or your barangay any time.</p>
+    <form id="profile-form" novalidate>
+      <label for="prof-name">Full name</label>
+      <input id="prof-name" type="text" autocomplete="name">
+      <label for="prof-brgy">Barangay — asa ka nagpuyo?</label>
+      <input id="prof-brgy" type="text" list="brgy-list" placeholder="Type to search your barangay…" autocomplete="off">
+      <p class="hint">Pick from all 85 barangays of Ormoc City (PSA list).</p>
+      <label for="prof-purok">Purok / Street <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <input id="prof-purok" type="text" placeholder="e.g. Purok 3, Rizal St.">
+      <div class="err" id="prof-err"></div>
+      <button class="auth-submit" type="submit">Save changes</button>
+    </form>
+    <button class="auth-alt" type="button" id="profile-signout">Sign out</button>
+    <button class="auth-alt" type="button" id="profile-close">Close</button>
+    <p class="auth-note">Signed in as <span id="prof-email"></span>. Your account and barangay are stored only on this device.</p>
+  </div>
+</div>
+
 <div class="install-modal" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-title">
   <div class="install-sheet">
     <h3 id="install-title">Download this app</h3>
@@ -490,6 +581,7 @@
   <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L14.5 12l-2.5-2.5 2.7-3.2z"/></svg>Mga Proyekto</a>
   <a href="#taxes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>Buhis</a>
   <a href="#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Susiha</a>
+  <a href="#" id="nav-profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profile</a>
 </nav>
 
 <script>
@@ -503,7 +595,7 @@
     var q=(search.value||'').toLowerCase().trim();
     var shown=0;
     cards.forEach(function(c){
-      var okStatus=(active==='all'||c.getAttribute('data-status')===active);
+      var okStatus=(active==='all'||c.getAttribute('data-status')===active||(active==='near'&&currentUser()&&c.getAttribute('data-brgy')===currentUser().barangay));
       var okQ=!q||c.getAttribute('data-name').indexOf(q)>-1||c.textContent.toLowerCase().indexOf(q)>-1;
       var show=okStatus&&okQ;
       c.style.display=show?'':'none';
@@ -529,7 +621,139 @@
     });
   });
 
-  // Install app (PWA)
+  // ---------- Barangays (all 85, PSA / PSGC list) ----------
+  var BARANGAYS=["Airport", "Alegria", "Alta Vista", "Bagong", "Bagong Buhay", "Bantigue", "Barangay East", "Barangay North", "Barangay South", "Barangay West", "Batuan", "Bayog", "Biliboy", "Borok", "Cabaon-an", "Cabintan", "Cabulihan", "Cagbuhangin", "Camp Downes", "Can-adieng", "Can-untog", "Catmon", "Cogon Combado", "Concepcion", "Curva", "Danao", "Danhug", "Dayhagan", "Dolores", "Domonar", "Don Felipe Larrazabal", "Don Potenciano Larrazabal", "Donghol", "Doña Feliza Z. Mejia", "Esperanza", "Gaas", "Green Valley", "Guintigui-an", "Hibunawon", "Hugpa", "Ipil", "Juaton", "Kadaohan", "Labrador", "Lao", "Leondoni", "Libertad", "Liberty", "Licuma", "Liloan", "Linao", "Luna", "Mabato", "Mabini", "Macabug", "Magaswi", "Mahayag", "Mahayahay", "Manlilinao", "Margen", "Mas-in", "Matica-a", "Milagro", "Monterico", "Nasunogan", "Naungan", "Nueva Sociedad", "Nueva Vista", "Patag", "Punta", "Quezon, Jr.", "Rufina M. Tan", "Sabang Bao", "Salvacion", "San Antonio", "San Isidro", "San Jose", "San Juan", "San Pablo", "San Vicente", "Santo Niño", "Sumangga", "Tambulilid", "Tongonan", "Valencia"];
+  var dl=document.getElementById('brgy-list');
+  if(dl){ BARANGAYS.forEach(function(b){ var o=document.createElement('option'); o.value=b; dl.appendChild(o); }); }
+
+  // ---------- Local accounts (device-only, salted SHA-256) ----------
+  var USERS_KEY='ott_users_v1', SESSION_KEY='ott_session_v1';
+  function loadUsers(){ try{ return JSON.parse(localStorage.getItem(USERS_KEY)||'{}'); }catch(e){ return {}; } }
+  function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+  function getSession(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)||'null'); }catch(e){ return null; } }
+  function setSession(email){ if(email){ localStorage.setItem(SESSION_KEY, JSON.stringify({email:email})); } else { localStorage.removeItem(SESSION_KEY); } }
+  function currentUser(){ var s=getSession(); if(!s) return null; var u=loadUsers()[s.email.toLowerCase()]; return u||null; }
+  function sha256(str){ if(window.crypto && crypto.subtle){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }); } return Promise.resolve('plain:'+str); }
+  function validBrgy(v){ return BARANGAYS.indexOf((v||'').trim())>-1; }
+
+  var authModal=document.getElementById('auth-modal');
+  var profileModal=document.getElementById('profile-modal');
+  var authMode='signin';
+  var authErr=document.getElementById('auth-err');
+  function showErr(el,msg){ if(!el) return; el.textContent=msg; el.style.display='block'; }
+  function hideErr(el){ if(!el) return; el.style.display='none'; }
+  function setMode(m){
+    authMode=m;
+    document.getElementById('tab-signin').classList.toggle('active', m==='signin');
+    document.getElementById('tab-signup').classList.toggle('active', m==='signup');
+    document.getElementById('field-name').style.display = m==='signup' ? '' : 'none';
+    document.getElementById('field-brgy').style.display = m==='signup' ? '' : 'none';
+    document.getElementById('auth-submit').textContent = m==='signup' ? 'Create account' : 'Sign in';
+    document.getElementById('auth-pass').setAttribute('autocomplete', m==='signup' ? 'new-password' : 'current-password');
+    hideErr(authErr);
+  }
+  function openAuth(m){ setMode(m||'signin'); if(authModal) authModal.classList.add('open'); }
+  function closeAuth(){ if(authModal) authModal.classList.remove('open'); }
+  function openProfile(){
+    var u=currentUser(); if(!u){ openAuth('signin'); return; }
+    document.getElementById('prof-name').value=u.name||'';
+    document.getElementById('prof-brgy').value=u.barangay||'';
+    document.getElementById('prof-purok').value=u.purok||'';
+    document.getElementById('prof-email').textContent=u.email||'';
+    hideErr(document.getElementById('prof-err'));
+    if(profileModal) profileModal.classList.add('open');
+  }
+  function closeProfile(){ if(profileModal) profileModal.classList.remove('open'); }
+
+  function renderUser(){
+    var u=currentUser();
+    var openBtn=document.getElementById('auth-open-btn');
+    var chip=document.getElementById('auth-chip');
+    var greet=document.getElementById('user-greet');
+    var near=document.getElementById('near-chip');
+    if(u){
+      if(openBtn) openBtn.style.display='none';
+      if(chip){ chip.style.display='flex'; document.getElementById('auth-avatar').textContent=(u.name||'?').trim().charAt(0).toUpperCase(); document.getElementById('auth-chip-label').textContent='Taga-'+u.barangay; }
+      if(greet){ greet.style.display='block'; document.getElementById('user-greet-text').innerHTML='<b>Kumusta, '+escapeHtml(u.name||'bay')+'!</b> Taga-Brgy. '+escapeHtml(u.barangay)+' ka — tan-awa ang mga proyekto duol sa imo.'; }
+      if(near) near.classList.add('show');
+    } else {
+      if(openBtn) openBtn.style.display='';
+      if(chip) chip.style.display='none';
+      if(greet) greet.style.display='none';
+      if(near){ near.classList.remove('show'); if(active==='near'){ active='all'; setActiveChip('all'); } }
+    }
+  }
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function setActiveChip(f){ document.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('active', x.getAttribute('data-filter')===f); }); }
+
+  document.getElementById('tab-signin').addEventListener('click',function(){ setMode('signin'); });
+  document.getElementById('tab-signup').addEventListener('click',function(){ setMode('signup'); });
+  document.getElementById('auth-open-btn').addEventListener('click',function(){ openAuth('signin'); });
+  document.getElementById('auth-chip').addEventListener('click',openProfile);
+  document.getElementById('auth-close').addEventListener('click',closeAuth);
+  if(authModal) authModal.addEventListener('click',function(e){ if(e.target===authModal) closeAuth(); });
+  document.getElementById('auth-forgot').addEventListener('click',function(){
+    var em=document.getElementById('auth-email').value.trim().toLowerCase();
+    if(!em){ showErr(authErr,'Type your email first, then tap Forgot password.'); return; }
+    var users=loadUsers();
+    if(users[em]){ delete users[em]; saveUsers(users); setSession(null); renderUser(); showErr(authErr,'Account deleted. You can now create a new account with the same email — tap "Create account" above. (No email reset exists on this device-only app.)'); }
+    else { showErr(authErr,'No account found for that email on this device.'); }
+  });
+  document.getElementById('auth-form').addEventListener('submit',function(e){
+    e.preventDefault(); hideErr(authErr);
+    var email=document.getElementById('auth-email').value.trim().toLowerCase();
+    var pass=document.getElementById('auth-pass').value;
+    var users=loadUsers();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showErr(authErr,'Please enter a valid email address.'); return; }
+    if(authMode==='signup'){
+      var name=document.getElementById('auth-name').value.trim();
+      var brgy=document.getElementById('auth-brgy').value.trim();
+      var purok=document.getElementById('auth-purok').value.trim();
+      if(!name){ showErr(authErr,'Please enter your full name.'); return; }
+      if(pass.length<6){ showErr(authErr,'Password must be at least 6 characters.'); return; }
+      if(!validBrgy(brgy)){ showErr(authErr,'Please pick your barangay from the list — type to search all 85 Ormoc barangays.'); return; }
+      if(users[email]){ showErr(authErr,'An account with this email already exists on this device. Sign in instead.'); return; }
+      var salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
+      sha256(salt+':'+pass).then(function(hash){
+        users[email]={name:name,email:email,barangay:brgy,purok:purok,salt:salt,hash:hash,created:Date.now()};
+        saveUsers(users); setSession(email); closeAuth(); renderUser();
+        document.getElementById('projects').scrollIntoView({behavior:'smooth'});
+      });
+    } else {
+      var u=users[email];
+      if(!u){ showErr(authErr,'No account found for that email on this device. Create an account instead.'); return; }
+      sha256(u.salt+':'+pass).then(function(hash){
+        if(hash!==u.hash){ showErr(authErr,'Wrong password. Try again.'); return; }
+        setSession(email); closeAuth(); renderUser();
+      });
+    }
+  });
+  document.getElementById('profile-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var u=currentUser(); if(!u) return;
+    var name=document.getElementById('prof-name').value.trim();
+    var brgy=document.getElementById('prof-brgy').value.trim();
+    var purok=document.getElementById('prof-purok').value.trim();
+    var err=document.getElementById('prof-err'); hideErr(err);
+    if(!name){ showErr(err,'Please enter your full name.'); return; }
+    if(!validBrgy(brgy)){ showErr(err,'Please pick your barangay from the list — type to search all 85 Ormoc barangays.'); return; }
+    var users=loadUsers(); users[u.email.toLowerCase()]={name:name,email:u.email,barangay:brgy,purok:purok,salt:u.salt,hash:u.hash,created:u.created};
+    saveUsers(users); closeProfile(); renderUser(); apply();
+  });
+  document.getElementById('profile-signout').addEventListener('click',function(){ setSession(null); closeProfile(); renderUser(); apply(); });
+  document.getElementById('profile-close').addEventListener('click',closeProfile);
+  if(profileModal) profileModal.addEventListener('click',function(e){ if(e.target===profileModal) closeProfile(); });
+  var sp=document.getElementById('sidebar-profile');
+  if(sp) sp.addEventListener('click',function(e){ e.preventDefault(); openProfile(); });
+  var np=document.getElementById('nav-profile');
+  if(np) np.addEventListener('click',function(e){ e.preventDefault(); openProfile(); });
+  document.getElementById('greet-near-btn').addEventListener('click',function(){
+    var u=currentUser(); if(!u) return;
+    active='near'; setActiveChip('near'); apply();
+    document.getElementById('projects').scrollIntoView({behavior:'smooth'});
+  });
+
+  // ---------- Install app (PWA)
   var installBtn=document.getElementById('install-btn');
   var modal=document.getElementById('install-modal');
   var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -546,6 +770,7 @@
   var closeBtn=document.getElementById('install-close');
   if(closeBtn) closeBtn.addEventListener('click',function(){ modal.classList.remove('open'); });
   if(modal) modal.addEventListener('click',function(e){ if(e.target===modal) modal.classList.remove('open'); });
+  renderUser();
   if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 })();
 </script>
