@@ -30,12 +30,14 @@
   /* ---------- Header ---------- */
   header.top{background:var(--blue);color:#fff;padding:14px 0 calc(14px + env(safe-area-inset-top,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
   .top .wrap{display:flex;align-items:center;gap:12px}
-  .logo{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .logo{width:60px;height:60px;flex:0 0 60px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 2px 10px rgba(0,20,40,.35)}
   .logo img{width:100%;height:100%;object-fit:contain;display:block}
   .foot-seal{width:64px;height:64px;margin:0 auto 8px;display:block}
   .logo svg{width:28px;height:28px}
-  .top h1{font-size:19px;line-height:1.2}
-  .top p{font-size:12.5px;opacity:.85}
+  .top .brand{flex:1;min-width:0}
+  .top h1{font-size:18px;line-height:1.18;font-weight:800}
+  .top h1 span{display:block}
+  .top p{font-size:12px;opacity:.85;margin-top:2px}
   /* ---------- Hero ---------- */
   .hero{background:linear-gradient(160deg,var(--blue) 0%,#0d6ab0 70%,#0f7a5c 100%);color:#fff;padding:34px 0 40px}
   .hero h2{font-size:30px;line-height:1.15;margin-bottom:6px}
@@ -148,9 +150,9 @@
     footer.site{padding-bottom:30px}
     .layout{display:flex;gap:0;align-items:flex-start}
     .sidebar{display:block;position:sticky;top:0;width:220px;flex:0 0 220px;height:100vh;padding:26px 18px 26px 0;border-right:1px solid var(--line)}
-    .sidebar .side-logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
-    .sidebar .side-logo .logo{width:40px;height:40px;flex-basis:40px}
-    .sidebar .side-logo b{font-size:15px;line-height:1.2}
+    .sidebar .side-logo{display:flex;align-items:center;gap:14px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+    .sidebar .side-logo .logo{width:64px;height:64px;flex:0 0 64px}
+    .sidebar .side-logo b{font-size:17px;line-height:1.25;font-weight:800}
     .sidebar a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;margin-bottom:4px}
     .sidebar a svg{width:20px;height:20px;color:var(--blue)}
     .sidebar a.active{background:var(--blue-light);color:var(--blue)}
@@ -209,6 +211,25 @@
   .req .check-official{background:var(--amber-light);border:1px solid #ecd9a8;border-radius:8px;padding:9px 12px;font-size:13px;margin-top:10px}
   @media (min-width:640px){.req-grid{grid-template-columns:repeat(2,1fr)}}
 
+  /* ---------- Login gate / landing ---------- */
+  #landing{display:none}
+  body.logged-out #landing{display:block}
+  body.logged-out .layout{display:none}
+  body.logged-out nav.bottom{display:none}
+  .landing-hero{background:linear-gradient(160deg,var(--blue) 0%,#0d6ab0 70%,#0f7a5c 100%);color:#fff;text-align:center;padding:calc(40px + env(safe-area-inset-top,0px)) 20px calc(44px + env(safe-area-inset-bottom,0px))}
+  .landing-seal{width:110px;height:110px;border-radius:50%;background:#fff;padding:6px;object-fit:contain;display:block;margin:0 auto 18px;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+  .landing-hero h1{font-size:28px;line-height:1.2;margin-bottom:4px}
+  .landing-hero .bisaya{font-size:17px;font-weight:700;opacity:.95}
+  .landing-hero .lead{font-size:15px;opacity:.92;max-width:520px;margin:12px auto 0;line-height:1.6}
+  .landing-card{background:#fff;color:var(--ink);border-radius:16px;padding:20px;max-width:420px;margin:26px auto 0;text-align:left;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+  .landing-card h2{font-size:18px;margin-bottom:4px}
+  .landing-card p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+  .landing-card .auth-submit{margin-top:0}
+  .landing-card .auth-submit.secondary{background:#fff;color:var(--blue);border:1.5px solid var(--blue);margin-top:10px}
+  .landing-card .hint{font-size:12.5px;color:var(--muted);margin:12px 0 0;text-align:center}
+  .landing-hero .install-btn{margin-top:20px}
+  .landing-note{font-size:12.5px;opacity:.8;margin-top:18px}
+
   /* ---------- Install app ---------- */
   .install-btn{display:inline-flex;align-items:center;gap:9px;margin-top:22px;background:#fff;color:var(--blue);border:none;border-radius:99px;padding:13px 20px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);min-height:48px}
   .install-btn svg{width:19px;height:19px}
@@ -223,21 +244,39 @@
   .install-sheet .close-btn{width:100%;padding:13px;border:none;border-radius:12px;background:var(--blue);color:#fff;font-size:15px;font-weight:700;cursor:pointer;min-height:48px}
 </style>
 </head>
-<body>
+<body class="logged-out">
 
 <header class="top">
   <div class="wrap">
     <div class="logo">
       <img src="logo.png" alt="Seal of Ormoc City">
     </div>
-    <div>
-      <h1>Ormoc City Tax Tracker</h1>
-      <p>Public money, in plain sight &middot; Ormoc City, Leyte</p>
+    <div class="brand">
+      <h1><span>Ormoc City</span><span>Tax Tracker</span></h1>
+      <p>Public money, in plain sight</p>
     </div>
     <button class="auth-btn" id="auth-open-btn" type="button">Sign in</button>
     <button class="auth-chip" id="auth-chip" type="button" style="display:none"><span class="avatar" id="auth-avatar">?</span><span id="auth-chip-label"></span></button>
   </div>
 </header>
+
+<section id="landing" aria-label="Welcome">
+  <div class="landing-hero">
+    <img class="landing-seal" src="logo.png" alt="Seal of Ormoc City">
+    <h1>Ormoc City Tax Tracker</h1>
+    <p class="bisaya">Asa padulong ang imong buhis?</p>
+    <p class="lead">A citizen dashboard that follows the City of Ormoc&rsquo;s public funds &mdash; what the city collects, what it budgets, and which projects the money is building. Every figure names its source and year.</p>
+    <div class="landing-card">
+      <h2>Sign in to see the tracker</h2>
+      <p>Register una aron makita ang budget, mga proyekto, buhis ug requirements — ug para ma-personalize sa imong barangay.</p>
+      <button class="auth-submit" type="button" id="landing-signin">Sign in</button>
+      <button class="auth-submit secondary" type="button" id="landing-signup">Create account</button>
+      <p class="hint">Your account lives only on this device — no server, no sync.</p>
+    </div>
+    <button class="install-btn" id="install-btn-landing" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download this app</button>
+    <p class="landing-note">Independent citizen dashboard. Not an official city government website.</p>
+  </div>
+</section>
 
 <div class="layout">
   <aside class="sidebar" aria-label="Main navigation">
@@ -251,7 +290,6 @@
     <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L14.5 12l-2.5-2.5 2.7-3.2z"/></svg>Mga Proyekto</a>
     <a href="#taxes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>Buhis</a>
     <a href="#requirements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Mga Requirements</a>
-    <a href="#requirements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Requirements</a>
   <a href="#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Susiha</a>
     <a href="#" id="sidebar-profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>My Profile</a>
     <p class="side-note">Independent citizen dashboard. Not an official city government website. All figures come from the public sources listed on this page.</p>
@@ -541,7 +579,7 @@
 <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
   <div class="auth-sheet">
     <h3 id="auth-title">Sign in to Ormoc Tax Tracker</h3>
-    <p class="sub">Signing in is optional — you can browse everything without an account. Signing in personalizes the tracker with your barangay.</p>
+    <p class="sub">Sign in or create an account to see the budget, projects, taxes and requirements. Your barangay personalizes the tracker.</p>
     <div class="auth-tabs">
       <button type="button" id="tab-signin" class="active">Sign in</button>
       <button type="button" id="tab-signup">Create account</button>
@@ -567,7 +605,6 @@
       <button class="auth-submit" type="submit" id="auth-submit">Sign in</button>
     </form>
     <button class="auth-alt" type="button" id="auth-forgot">Forgot password?</button>
-    <button class="auth-alt" type="button" id="auth-close">Continue without signing in</button>
     <p class="auth-note">Your account lives only on this device/browser — no server, no sync. Your barangay is used only to show projects near you. Forgot password? Your account can be deleted and recreated — there is no email reset on this device-only app.</p>
   </div>
 </div>
@@ -708,6 +745,7 @@
 
   function renderUser(){
     var u=currentUser();
+    document.body.classList.toggle('logged-out', !u);
     var openBtn=document.getElementById('auth-open-btn');
     var chip=document.getElementById('auth-chip');
     var greet=document.getElementById('user-greet');
@@ -730,8 +768,11 @@
   document.getElementById('tab-signin').addEventListener('click',function(){ setMode('signin'); });
   document.getElementById('tab-signup').addEventListener('click',function(){ setMode('signup'); });
   document.getElementById('auth-open-btn').addEventListener('click',function(){ openAuth('signin'); });
+  var landingSignin=document.getElementById('landing-signin');
+  if(landingSignin) landingSignin.addEventListener('click',function(){ openAuth('signin'); });
+  var landingSignup=document.getElementById('landing-signup');
+  if(landingSignup) landingSignup.addEventListener('click',function(){ openAuth('signup'); });
   document.getElementById('auth-chip').addEventListener('click',openProfile);
-  document.getElementById('auth-close').addEventListener('click',closeAuth);
   if(authModal) authModal.addEventListener('click',function(e){ if(e.target===authModal) closeAuth(); });
   document.getElementById('auth-forgot').addEventListener('click',function(){
     var em=document.getElementById('auth-email').value.trim().toLowerCase();
@@ -781,7 +822,7 @@
     var users=loadUsers(); users[u.email.toLowerCase()]={name:name,email:u.email,barangay:brgy,purok:purok,salt:u.salt,hash:u.hash,created:u.created};
     saveUsers(users); closeProfile(); renderUser(); apply();
   });
-  document.getElementById('profile-signout').addEventListener('click',function(){ setSession(null); closeProfile(); renderUser(); apply(); });
+  document.getElementById('profile-signout').addEventListener('click',function(){ setSession(null); closeProfile(); renderUser(); apply(); window.scrollTo(0,0); });
   document.getElementById('profile-close').addEventListener('click',closeProfile);
   if(profileModal) profileModal.addEventListener('click',function(e){ if(e.target===profileModal) closeProfile(); });
   var sp=document.getElementById('sidebar-profile');
@@ -904,10 +945,12 @@
 
   // ---------- Install app (PWA)
   var installBtn=document.getElementById('install-btn');
+  var installBtnLanding=document.getElementById('install-btn-landing');
   var modal=document.getElementById('install-modal');
   var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
   var isStandalone=(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
   if(isStandalone && installBtn){ installBtn.style.display='none'; }
+  if(isStandalone && installBtnLanding){ installBtnLanding.style.display='none'; }
   if(isIOS){ var a=document.getElementById('install-steps-android'); var b=document.getElementById('install-steps-ios'); if(a)a.style.display='none'; if(b)b.style.display='block'; }
   var deferredPrompt=null;
   window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredPrompt=e; });
@@ -916,6 +959,7 @@
     if(modal) modal.classList.add('open');
   }
   if(installBtn) installBtn.addEventListener('click',openInstall);
+  if(installBtnLanding) installBtnLanding.addEventListener('click',openInstall);
   var closeBtn=document.getElementById('install-close');
   if(closeBtn) closeBtn.addEventListener('click',function(){ modal.classList.remove('open'); });
   if(modal) modal.addEventListener('click',function(e){ if(e.target===modal) modal.classList.remove('open'); });
