@@ -189,6 +189,26 @@
   .chip.near{display:none}
   .chip.near.show{display:inline-block}
 
+
+  /* ---------- Requirements ---------- */
+  .req-grid{display:grid;gap:12px}
+  .req{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .req h3{margin:0 0 2px;font-size:16.5px}
+  .req .for{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+  .req h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin:12px 0 6px}
+  .req ul{list-style:none}
+  .req ul li{font-size:14px;padding:5px 0 5px 26px;position:relative;border-bottom:1px dashed #edf1f5}
+  .req ul li:last-child{border-bottom:none}
+  .req ul li::before{content:"";position:absolute;left:2px;top:11px;width:14px;height:14px;border:2px solid var(--green);border-radius:4px;background:var(--green-light)}
+  .req .meta{font-size:13.5px;margin-top:10px;line-height:1.6}
+  .req .meta b{color:var(--ink)}
+  .req .fee-free{color:var(--green);font-weight:700}
+  .req .src{margin-top:10px}
+  .req .cat-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:var(--blue-light);color:var(--blue);border-radius:99px;padding:4px 9px;margin-bottom:8px}
+  .req .official{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700}
+  .req .check-official{background:var(--amber-light);border:1px solid #ecd9a8;border-radius:8px;padding:9px 12px;font-size:13px;margin-top:10px}
+  @media (min-width:640px){.req-grid{grid-template-columns:repeat(2,1fr)}}
+
   /* ---------- Install app ---------- */
   .install-btn{display:inline-flex;align-items:center;gap:9px;margin-top:22px;background:#fff;color:var(--blue);border:none;border-radius:99px;padding:13px 20px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);min-height:48px}
   .install-btn svg{width:19px;height:19px}
@@ -230,7 +250,9 @@
     <a href="#home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a>
     <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L14.5 12l-2.5-2.5 2.7-3.2z"/></svg>Mga Proyekto</a>
     <a href="#taxes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>Buhis</a>
-    <a href="#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Susiha</a>
+    <a href="#requirements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Mga Requirements</a>
+    <a href="#requirements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Requirements</a>
+  <a href="#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Susiha</a>
     <a href="#" id="sidebar-profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>My Profile</a>
     <p class="side-note">Independent citizen dashboard. Not an official city government website. All figures come from the public sources listed on this page.</p>
   </aside>
@@ -461,6 +483,24 @@
         <div class="note-box"><b>Walay rates dinhi — no rates listed on purpose.</b> This dashboard does not publish tax rates. Rates come from the Ormoc City Revenue Code and change by ordinance. For the exact amount you owe, ask the City Treasurer&rsquo;s Office or check ormoc.gov.ph.</div>
       </section>
 
+      <!-- REQUIREMENTS -->
+      <section id="requirements" aria-labelledby="req-h">
+        <h2 class="sec" id="req-h">Mga Requirements &mdash; Unsa ang Dad-on?</h2>
+        <p class="sec-sub">One page, all the checklists: what documents to bring for SSS, PhilHealth, Pag-IBIG, PSA birth certificate, National ID, passport, driver&rsquo;s license, NBI, police clearance, TIN and voter registration. Lists are from the official agencies named on each card. Fees are shown <b>only</b> where an official source states them &mdash; otherwise the card says to check at the office, because fees change.</p>
+        <div class="filters" role="group" aria-label="Filter requirements by category">
+          <button class="chip req-chip active" data-reqcat="all">All (11)</button>
+          <button class="chip req-chip" data-reqcat="benefits">Benefits</button>
+          <button class="chip req-chip" data-reqcat="id">ID</button>
+          <button class="chip req-chip" data-reqcat="travel">Travel</button>
+          <button class="chip req-chip" data-reqcat="clearance">Clearance</button>
+        </div>
+        <input class="search" id="req-search" type="search" placeholder="Search requirements&hellip; e.g. SSS, passport, birth certificate" aria-label="Search requirements">
+        <div class="req-grid" id="req-grid"></div>
+        <p class="empty" id="req-empty">No requirements match your search. Try another keyword or clear the filter.</p>
+        <div class="note-box"><b>Tip:</b> Bring the <b>original</b> plus <b>photocopies</b> of every document, and keep your IDs&rsquo; names spelled the same way everywhere. One small spelling difference is the most common reason people get sent home. First-time jobseekers: ask your barangay for a <b>First Time Jobseeker certification (RA 11261)</b> — it makes NBI and police clearances free once.</div>
+        <p class="src" style="margin-top:12px">Sources: sss.gov.ph, philhealth.gov.ph (PhilHealth Circular 50 s.2012), pagibigfund.gov.ph, psa.gov.ph, consular.dfa.gov.ph / passport.gov.ph, lto.gov.ph, clearance.nbi.gov.ph, pnpclearance.ph, bir.gov.ph (ORUS), comelec.gov.ph. Lists were checked against official and official-adjacent guides in December 2026; always confirm the current list on the official site before you go — agencies update requirements without notice.</p>
+      </section>
+
       <!-- CHECK -->
       <section id="check" aria-labelledby="check-h">
         <h2 class="sec" id="check-h">Susiha &mdash; How to Check It Yourself</h2>
@@ -580,6 +620,7 @@
   <a href="#home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a>
   <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L14.5 12l-2.5-2.5 2.7-3.2z"/></svg>Mga Proyekto</a>
   <a href="#taxes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>Buhis</a>
+  <a href="#requirements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Requirements</a>
   <a href="#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Susiha</a>
   <a href="#" id="nav-profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profile</a>
 </nav>
@@ -752,6 +793,114 @@
     active='near'; setActiveChip('near'); apply();
     document.getElementById('projects').scrollIntoView({behavior:'smooth'});
   });
+
+
+  // ---------- Requirements guide ----------
+  var REQS=[
+    {cat:'benefits',catLabel:'Benefits',name:'SSS Membership',for:'Social insurance for private-sector workers, self-employed and OFWs — sickness, maternity, disability, retirement, death benefits.',
+     docs:['Accomplished SSS Form E-1 (Personal Record) — or register online via My.SSS','1 primary ID (any one): PSA birth certificate, passport, driver’s license, PRC card, or Seaman’s Book','If no primary ID: any 2 secondary documents (e.g. UMID, voter’s ID, NBI clearance, Postal ID, school/company ID) — both must show your correct name, at least one must show your date of birth','Active email address and mobile number','Beneficiary details (spouse, children, parents)'],
+     where:'SSS Ormoc Branch — check the branch directory on sss.gov.ph; registration is mainly online via the SS Number Online Issuance Facility.',
+     fee:'<span class="fee-free">Registration is free</span> — contributions (14% of monthly salary credit, shared by employer/employee) start once you are covered.',
+     time:'SS number issued online after verification; My.SSS account setup is the same day.',
+     src:'Source: SSS (RA 11199) via sss.gov.ph', link:'https://www.sss.gov.ph', linkLabel:'sss.gov.ph'},
+    {cat:'benefits',catLabel:'Benefits',name:'PhilHealth Membership',for:'Health insurance — hospital and medical benefits for you and your dependents.',
+     docs:['Accomplished PhilHealth Member Registration Form (PMRF) — 2 copies for walk-in','1 valid government-issued ID (passport, PSA birth certificate, UMID/PhilID, driver’s license, or PRC ID)','For dependents: PSA marriage certificate (spouse) and PSA birth certificates (children under 21)','Self-employed: proof of income or business registration (DTI/SEC, Mayor’s Permit, or latest ITR)','OFWs: valid passport plus OEC, employment contract, or working visa'],
+     where:'PhilHealth Local Health Insurance Office (LHIO) nearest Ormoc, or register online via the PhilHealth Member Portal.',
+     fee:'<span class="fee-free">Registration is free</span> — premiums apply (5% of monthly basic salary in 2025, with floor and ceiling).',
+     time:'Check at the office — same-day registration is common for walk-ins with complete documents.',
+     src:'Source: PhilHealth Circular 50 s.2012 and philhealth.gov.ph', link:'https://www.philhealth.gov.ph', linkLabel:'philhealth.gov.ph'},
+    {cat:'benefits',catLabel:'Benefits',name:'Pag-IBIG Membership',for:'Housing and savings fund — housing loans, multi-purpose loans, and savings (MP2).',
+     docs:['Accomplished Member’s Data Form (MDF) — or register online via Virtual Pag-IBIG','At least 1 valid government-issued ID (passport, driver’s license, UMID, SSS/GSIS ID, PRC ID, Postal ID, or PhilID) — bring 2 IDs if you can','PSA birth certificate (name and birth date must match it)','TIN and SSS/GSIS number, if you already have them','Self-employed: proof of income (latest ITR, business permit, or DTI/SEC registration); OFWs: employment contract or OEC','First-time jobseekers / not yet employed: no proof of income needed'],
+     where:'Pag-IBIG Ormoc Branch — check the branch directory on pagibigfund.gov.ph; or register online via Virtual Pag-IBIG.',
+     fee:'<span class="fee-free">Registration is free</span> — monthly contributions start after membership.',
+     time:'Online: RTN at once, MID number in about 2–3 working days.',
+     src:'Source: Pag-IBIG Fund Citizen’s Charter and pagibigfund.gov.ph', link:'https://www.pagibigfund.gov.ph', linkLabel:'pagibigfund.gov.ph'},
+    {cat:'id',catLabel:'ID',name:'PSA Birth Certificate',for:'The base document for almost everything else — passport, SSS, licenses, school and work.',
+     docs:['Appointment slip (book free at appointment.psa.gov.ph)','1 original valid ID with photo, full name and signature (National ID, passport, driver’s license, PRC ID, SSS/GSIS ID, Postal ID, or COMELEC ID)','Your registered birth details: full name, date and place of birth, father’s full name, mother’s maiden name','If requesting for someone else: authorization letter plus the owner’s valid ID and your own valid ID'],
+     where:'Nearest PSA Civil Registry System (CRS) Outlet — book at appointment.psa.gov.ph; or order online via PSA Serbilis / PSAHelpline.ph for delivery.',
+     fee:'<b>₱155 per copy</b> at a CRS outlet. Online: ₱365 per copy via PSAHelpline (with delivery), ₱330 via PSA Serbilis, ₱290 for the digital E-Certificate.',
+     time:'Outlet: same-day release in most cases. PSAHelpline delivery: next day in Metro Manila, 3–8 working days in provincial areas.',
+     src:'Source: psa.gov.ph (rates checked Oct 2026)', link:'https://psa.gov.ph', linkLabel:'psa.gov.ph'},
+    {cat:'id',catLabel:'ID',name:'National ID (PhilSys / PhilID)',for:'The single national proof of identity — accepted by almost every government office.',
+     docs:['Accomplished PhilSys Registration Form (in capital letters)','1 primary document (any one): PSA birth certificate + 1 government ID with photo and signature, Philippine passport, UMID card, or LTO driver’s license / student permit','If you have no primary document: 1 alternative document (e.g. PRC ID, SSS ID, PhilHealth ID, NBI or police clearance, voter’s ID, Postal ID, or school/company ID with photo, signature, name, address and birth date)','Personal appearance for biometrics (fingerprints, iris scan, photo)'],
+     where:'Any PhilSys Registration Center — PSA offices, city/municipal halls, and mall booths. Walk-in only; online pre-registration is closed.',
+     fee:'<span class="fee-free">Free</span> — registration and ePhilID printing are free.',
+     time:'One visit for registration; ePhilID can be printed at PSA-run centers with your transaction slip and a valid ID.',
+     src:'Source: PSA PhilSys Citizen’s Charter (psa.gov.ph)', link:'https://psa.gov.ph', linkLabel:'psa.gov.ph'},
+    {cat:'travel',catLabel:'Travel',name:'Philippine Passport (First Time)',for:'Your ID for travel abroad — and the strongest proof of Filipino citizenship.',
+     docs:['Confirmed online appointment via passport.gov.ph (appointment slots are free)','Printed application form with e-receipt from the appointment system','Original + photocopy of PSA-authenticated birth certificate on security paper (or Report of Birth if born abroad)','Original + photocopy of 1 accepted valid ID: PhilID/ePhilID, SSS/GSIS/UMID, LTO driver’s license, PRC ID, COMELEC voter’s ID/certificate, or Senior Citizen ID','Personal appearance for photo, fingerprints and signature','Married women using husband’s surname: original + photocopy of PSA marriage certificate','Note: Postal, TIN and PhilHealth IDs are NOT accepted by the DFA for passport applications'],
+     where:'Nearest DFA Consular Office — book and choose your office at passport.gov.ph.',
+     fee:'<b>₱950</b> regular processing; <b>₱1,200</b> expedited; plus ₱50 convenience fee at payment centers.',
+     time:'Regular: about 12–15 working days; expedited: faster (check the DFA schedule when booking).',
+     src:'Source: DFA Office of Consular Affairs Citizen’s Charter and passport.gov.ph', link:'https://passport.gov.ph', linkLabel:'passport.gov.ph'},
+    {cat:'travel',catLabel:'Travel',name:'Driver’s License (LTO)',for:'Legal driving in the Philippines — start with a student permit, then the non-professional license.',
+     docs:['<b>Student permit:</b> accomplished Application for Permits and Licenses (APL) form','<b>Student permit:</b> PSA birth certificate or passport (original + photocopy)','<b>Student permit:</b> medical certificate from an LTO-accredited clinic (electronically transmitted)','<b>Student permit:</b> 15-hour Theoretical Driving Course (TDC) completion certificate','<b>Student permit:</b> parent/guardian consent + their valid ID if under 18; TIN if employed','<b>Non-professional license:</b> student permit held for at least 1 month','<b>Non-professional license:</b> Practical Driving Course (PDC) certificate','<b>Non-professional license:</b> pass the LTO written exam and practical driving test'],
+     where:'LTO Ormoc District Office — check the office directory on lto.gov.ph; register first on the LTMS portal.',
+     fee:'<b>₱250</b> for a new student permit; <b>₱685</b> for a new driver’s license (published LTO charges, excluding training and medical costs).',
+     time:'Student permit: same-day release in most cases. Non-pro: after the 1-month holding period, exams and practical test.',
+     src:'Source: LTO student-permit and non-professional license checklists via lto.gov.ph', link:'https://lto.gov.ph', linkLabel:'lto.gov.ph'},
+    {cat:'clearance',catLabel:'Clearance',name:'NBI Clearance',for:'Proof of no criminal record — asked for by employers, schools, and for travel abroad.',
+     docs:['Online account on the official NBI Clearance portal (clearance.nbi.gov.ph) with active email and mobile number','Reference number generated after booking online','2 valid government-issued IDs (originals): passport, driver’s license, PhilID, UMID, Postal ID, voter’s ID, PRC license, TIN ID, or PSA birth certificate','Proof of payment','Personal appearance for photo, fingerprints and signature','First-time jobseekers: barangay certification as a first-time jobseeker (RA 11261) for the free option'],
+     where:'NBI Clearance Center of your choice — book the branch and slot online at clearance.nbi.gov.ph.',
+     fee:'<b>₱130</b> basic clearance fee plus a service charge depending on payment channel (total shown before you pay). Free once for eligible first-time jobseekers.',
+     time:'Same-day release if your record is clean; a “hit” needs extra verification days.',
+     src:'Source: NBI Clearance portal and NBI Citizens Charter via nbi.gov.ph', link:'https://clearance.nbi.gov.ph', linkLabel:'clearance.nbi.gov.ph'},
+    {cat:'clearance',catLabel:'Clearance',name:'National Police Clearance',for:'Proof of no criminal record from the PNP — for employment, bank and government transactions.',
+     docs:['Online account at pnpclearance.ph with active email and mobile number','Appointment reference number from the booking','1 original valid ID from the NPCS list (PhilID, passport, driver’s license, UMID/SSS ID, PRC license, Postal ID, voter’s ID, TIN ID, PhilHealth ID, or Pag-IBIG ID)','Proof of payment','Personal appearance for biometrics','First-time jobseekers: original barangay certification as a first-time jobseeker (RA 11261) for the free option'],
+     where:'PNP station of your choice — book online at pnpclearance.ph. No barangay clearance or cedula needed for the National Police Clearance.',
+     fee:'<b>₱150</b> plus a convenience fee depending on payment channel. Pay at least 2 banking days before your appointment or the booking is cancelled. Free once for eligible first-time jobseekers.',
+     time:'Same-day release at your appointment if your record is clean. Valid for 6 months.',
+     src:'Source: PNP National Police Clearance System (pnpclearance.ph)', link:'https://pnpclearance.ph', linkLabel:'pnpclearance.ph'},
+    {cat:'id',catLabel:'ID',name:'TIN (Tax Identification Number)',for:'Your tax number — needed for work, bank accounts, and government transactions.',
+     docs:['<b>Employed (Form 1902):</b> government ID showing name, address and birth date — your employer registers you via ORUS within 10 days of hiring','<b>Self-employed / freelancer (Form 1901):</b> government ID + business documents (DTI/SEC registration, Mayor’s Permit, or PRC license)','<b>Unemployed / one-time transaction / first-time jobseeker (Form 1904, EO 98):</b> government ID; first-time jobseekers also bring a barangay certification as a first-time jobseeker','ORUS account (orus.bir.gov.ph) with a unique email address; online applicants also upload a selfie holding the ID','Digital TIN ID: 1×1 photo upload in ORUS or the eGovPH app once your email is updated'],
+     where:'Online via ORUS (orus.bir.gov.ph), or in person at the RDO of your residence — Ormoc is under RDO 89 (Ormoc).',
+     fee:'<span class="fee-free">TIN issuance is free</span> — the ₱500 annual registration fee was removed (RMC 14-2024). A small documentary stamp tax (around ₱30) may apply to some online transactions.',
+     time:'Check at the office — in-person issuance can be same-day; online approval depends on RDO review.',
+     src:'Source: BIR ORUS and Forms 1901–1904 via bir.gov.ph', link:'https://orus.bir.gov.ph', linkLabel:'orus.bir.gov.ph'},
+    {cat:'id',catLabel:'ID',name:'Voter Registration (COMELEC)',for:'Register to vote — and get your Voter’s Certification as proof you are registered.',
+     docs:['Accomplished CEF-1 application form (download from comelec.gov.ph or fill in at the office; print back-to-back on legal-size paper)','1 valid government-issued photo ID showing full name, photo, signature and address (PhilID/ePhilID, passport, driver’s license, Postal ID, SSS/GSIS/UMID, PRC license, NBI clearance, student ID signed by school authority, or Senior Citizen / PWD ID)','First-time registrants: original + photocopy of PSA birth certificate (or other public document proving name, date and place of birth)','If your ID has no address: recent utility bill, lease contract, or barangay certificate of residency','Personal appearance for biometrics (photo, fingerprints, signature) — registration is not valid without it','Note: barangay IDs, cedulas and police clearances are NOT accepted as proof of identity'],
+     where:'COMELEC Office of the Election Officer (OEO) in Ormoc — register during official registration periods only; check comelec.gov.ph for the current window.',
+     fee:'<span class="fee-free">Free</span> — voter registration costs nothing.',
+     time:'Same-day application and biometrics; approval by the Election Registration Board at its quarterly hearing.',
+     src:'Source: COMELEC (RA 8189) via comelec.gov.ph', link:'https://www.comelec.gov.ph', linkLabel:'comelec.gov.ph'}
+  ];
+  var reqGrid=document.getElementById('req-grid');
+  var reqSearch=document.getElementById('req-search');
+  var reqEmpty=document.getElementById('req-empty');
+  var reqCat='all';
+  function renderReqs(){
+    var q=(reqSearch.value||'').toLowerCase().trim();
+    var shown=0;
+    reqGrid.innerHTML='';
+    REQS.forEach(function(r){
+      var okCat=reqCat==='all'||r.cat===reqCat;
+      var hay=(r.name+' '+r.for+' '+r.docs.join(' ')+' '+r.where).toLowerCase();
+      var okQ=!q||hay.indexOf(q)>-1;
+      if(!okCat||!okQ) return;
+      shown++;
+      var art=document.createElement('article');
+      art.className='req';
+      art.innerHTML='<span class="cat-tag">'+r.catLabel+'</span><h3>'+r.name+'</h3><p class="for">'+r.for+'</p>'+
+        '<h4>Kinahanglan dad-on (checklist)</h4><ul>'+r.docs.map(function(d){return '<li>'+d+'</li>';}).join('')+'</ul>'+
+        '<p class="meta"><b>Asa:</b> '+r.where+'</p>'+
+        '<p class="meta"><b>Bayad:</b> '+r.fee+'</p>'+
+        '<p class="meta"><b>Oras:</b> '+r.time+'</p>'+
+        '<p class="src">'+r.src+'</p>'+
+        '<a class="official" href="'+r.link+'" target="_blank" rel="noopener">Official site: '+r.linkLabel+' &rsaquo;</a>';
+      reqGrid.appendChild(art);
+    });
+    reqEmpty.style.display=shown?'none':'block';
+  }
+  document.querySelectorAll('.req-chip').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      document.querySelectorAll('.req-chip').forEach(function(x){x.classList.remove('active')});
+      ch.classList.add('active');
+      reqCat=ch.getAttribute('data-reqcat');
+      renderReqs();
+    });
+  });
+  reqSearch.addEventListener('input',renderReqs);
+  renderReqs();
 
   // ---------- Install app (PWA)
   var installBtn=document.getElementById('install-btn');
